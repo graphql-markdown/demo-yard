@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>
+  GraphQL-Markdown YARD Demo
+  
+</title>
+
+  <link rel="stylesheet" href="css/style.css" type="text/css">
+
+  <link rel="stylesheet" href="css/common.css" type="text/css">
+
+  <link rel="stylesheet" href="css/gqlmd.css" type="text/css">
+
+<script type="text/javascript">
+  pathId = null;
+  relpath = '';
+</script>
+
+
+  <script type="text/javascript" charset="utf-8" src="js/jquery.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="js/app.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="js/gqlmd.js"></script>
+
+
+  </head>
+  <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
+    <div class="nav_wrap">
+      <iframe id="nav" src="file_list.html?1"></iframe>
+      <div id="resizer"></div>
+    </div>
+
+    <div id="main" tabindex="-1">
+      <div id="header">
+        <div id="menu">
+  
+</div>
+
+        <div id="search">
+  
+    <a class="full_list_link" id="file_list_link"
+        href="file_list.html">
+
+        <svg width="24" height="24">
+          <rect x="0" y="4" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="12" width="24" height="4" rx="1" ry="1"></rect>
+          <rect x="0" y="20" width="24" height="4" rx="1" ry="1"></rect>
+        </svg>
+    </a>
+  
+</div>
+        <div class="clear"></div>
+      </div>
+
+      <div id="content"><h1 class="noborder title">GraphQL-Markdown YARD Demo</h1>
+<div id="listing">
+  <h1 class="alphaindex">Alphabetic Index</h1>
+  
+  <h2>File Listing</h2>
+  <ul id="files" class="index_inline_list">
+  
+  
+    <li class="r1"><a href="index.html" title="Introduction">Introduction</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-index.html" title="GraphQL API Reference">GraphQL API Reference</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-operations-directives-include.html" title="include">include</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-operations-directives-skip.html" title="skip">skip</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-operations-mutations-archive-project.html" title="archiveProject">archiveProject</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-operations-mutations-create-folder.html" title="createFolder">createFolder</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-operations-mutations-create-project.html" title="createProject">createProject</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-operations-queries-folder.html" title="folder">folder</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-operations-queries-folders.html" title="folders">folders</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-operations-queries-projects.html" title="projects">projects</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-operations-queries-search.html" title="search">search</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-operations-subscriptions-folder-created.html" title="folderCreated">folderCreated</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-operations-subscriptions-project-changed.html" title="projectChanged">projectChanged</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-directives-deprecated-type.html" title="deprecatedType">deprecatedType</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-directives-deprecated.html" title="deprecated">deprecated</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-directives-example-response.html" title="exampleResponse">exampleResponse</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-directives-example-variables.html" title="exampleVariables">exampleVariables</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-directives-example.html" title="example">example</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-directives-one-of.html" title="oneOf">oneOf</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-directives-specified-by.html" title="specifiedBy">specifiedBy</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-enums-project-event-type.html" title="ProjectEventType">ProjectEventType</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-enums-project-status.html" title="ProjectStatus">ProjectStatus</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-inputs-create-project-input.html" title="CreateProjectInput">CreateProjectInput</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-interfaces-node.html" title="Node">Node</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-objects-folder.html" title="Folder">Folder</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-objects-legacy-project.html" title="LegacyProject">LegacyProject</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-objects-project-connection.html" title="ProjectConnection">ProjectConnection</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-objects-project-event.html" title="ProjectEvent">ProjectEvent</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-objects-project.html" title="Project">Project</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-objects-user.html" title="User">User</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-scalars-boolean.html" title="Boolean">Boolean</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-scalars-date-time.html" title="DateTime">DateTime</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-scalars-id.html" title="ID">ID</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-scalars-int.html" title="Int">Int</a></li>
+    
+  
+    <li class="r1"><a href="file.graphql-types-scalars-string.html" title="String">String</a></li>
+    
+  
+    <li class="r2"><a href="file.graphql-types-unions-search-result.html" title="SearchResult">SearchResult</a></li>
+    
+  
+  </ul>
+
+<div class="clear"></div>
+<h2>Namespace Listing A-Z</h2>
+
+
+
+
+<table>
+  <tr>
+    <td valign='top' width="33%">
+      
+        
+        <ul id="alpha_C" class="alpha">
+          <li class="letter">C</li>
+          <ul>
+            
+              <li>
+                <span class='object_link'><a href="DemoApi/Client.html" title="DemoApi::Client (class)">Client</a></span>
+                
+                  <small>(DemoApi)</small>
+                
+              </li>
+            
+          </ul>
+        </ul>
+      
+        
+        <ul id="alpha_D" class="alpha">
+          <li class="letter">D</li>
+          <ul>
+            
+              <li>
+                <span class='object_link'><a href="DemoApi.html" title="DemoApi (module)">DemoApi</a></span>
+                
+              </li>
+            
+          </ul>
+        </ul>
+      
+        
+        <ul id="alpha_E" class="alpha">
+          <li class="letter">E</li>
+          <ul>
+            
+              <li>
+                <span class='object_link'><a href="DemoApi/Error.html" title="DemoApi::Error (class)">Error</a></span>
+                
+                  <small>(DemoApi)</small>
+                
+              </li>
+            
+          </ul>
+        </ul>
+      
+    </td>
+  </tr>
+</table>
+
+</div>
+
+</div>
+
+      <div id="footer" class="gqlmd-footer">
+  GraphQL reference generated by
+  <a href="https://graphql-markdown.dev" target="_parent">GraphQL-Markdown</a>,
+  site built with
+  <a href="https://yardoc.org" target="_parent">YARD</a> 0.9.46.
+</div>
+
+    </div>
+  </body>
+</html>
