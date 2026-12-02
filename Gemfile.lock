@@ -1,0 +1,24 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    kramdown (2.6.1)
+      rexml (>= 3.4.4)
+    kramdown-parser-gfm (1.1.0)
+      kramdown (~> 2.0)
+    rexml (3.4.4)
+    webrick (1.9.2)
+    yard (0.9.46)
+
+PLATFORMS
+  arm64-darwin-27
+  ruby
+  x86_64-linux
+
+DEPENDENCIES
+  kramdown (~> 2.5)
+  kramdown-parser-gfm (~> 1.1)
+  webrick (~> 1.9)
+  yard (~> 0.9.37)
+
+BUNDLED WITH
+   2.6.9

@@ -1,0 +1,9 @@
+node_modules/
+docs/graphql/
+site/
+.yardoc/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+screenshots/

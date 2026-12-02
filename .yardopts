@@ -1,0 +1,17 @@
+--load yard/extra_file_names.rb
+--load yard/kramdown_gfm.rb
+--load yard/syntax_highlight.rb
+--load yard/navigation.rb
+--charset utf-8
+--markup markdown
+--markup-provider kramdown
+--title "GraphQL-Markdown YARD Demo"
+--template-path yard/templates
+--readme docs/introduction.md
+--output-dir site
+--no-private
+lib/**/*.rb
+-
+docs/graphql/index.md
+docs/graphql/operations/**/*.md
+docs/graphql/types/**/*.md

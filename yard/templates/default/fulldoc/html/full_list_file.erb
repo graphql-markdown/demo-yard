@@ -1,0 +1,51 @@
+<%# Docs navigation: guides, then the GraphQL reference grouped by kind, then
+    the Ruby client. Uses YARD's class-tree markup (li.collapsed + a.toggle),
+    so expanding, search and the current-page highlight work unchanged. %>
+<% gqlmd_guides.each do |file| %>
+  <li id="object_<%= file.path %>" class="gqlmd-page">
+    <div class="item"><span class="object_link"><%= link_file file %></span></div>
+  </li>
+<% end %>
+
+<% if (index = gqlmd_api_index) %>
+  <li id="object_<%= index.path %>" class="gqlmd-section">
+    <div class="item"><span class="object_link"><%= link_file index, 'GraphQL API' %></span></div>
+    <div><ul>
+      <% gqlmd_api_groups.each do |title, files| %>
+        <li id="gqlmd-group-<%= title.downcase %>" class="gqlmd-group collapsed">
+          <div class="item">
+            <a tabindex="0" class="toggle" role="button" aria-label="<%= title %> pages" aria-expanded="false"></a>
+            <span class="gqlmd-group-title"><%= title %></span>
+            <span class="gqlmd-count"><%= files.size %></span>
+          </div>
+          <div><ul>
+            <% files.each do |file| %>
+              <li id="object_<%= file.path %>" class="gqlmd-page">
+                <div class="item">
+                  <span class="object_link"><%= link_file file %></span>
+                  <small class="search_info"><%= title %></small>
+                </div>
+              </li>
+            <% end %>
+          </ul></div>
+        </li>
+      <% end %>
+    </ul></div>
+  </li>
+<% end %>
+
+<% if (objects = gqlmd_ruby_objects).any? %>
+  <li id="gqlmd-ruby" class="gqlmd-section">
+    <div class="item"><span class="gqlmd-section-title">Ruby client</span></div>
+    <div><ul>
+      <% objects.each do |object| %>
+        <li id="object_<%= object.path %>" class="gqlmd-page">
+          <div class="item">
+            <span class="object_link"><%= linkify object, object.path %></span>
+            <span class="gqlmd-kind"><%= object.type %></span>
+          </div>
+        </li>
+      <% end %>
+    </ul></div>
+  </li>
+<% end %>
