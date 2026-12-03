@@ -1,21 +1,22 @@
 import { expect, test } from "@playwright/test";
 import { argosScreenshot } from "@argos-ci/playwright";
 
-// YARD writes one page per extra file at the site root, named after its path
-// under `docs/` (see yard/extra_file_names.rb). One page per GraphQL type kind.
-const page = (path: string) => `/file.graphql-${path.replaceAll("/", "-")}.html`;
+// YARD writes one page per extra file at the site root, named after its
+// basename: the YARD preset's flat hierarchy prefixes the kind
+// (`objects-project.md` → `file.objects-project.html`).
+const page = (name: string) => `/file.${name}.html`;
 
 const pages = [
-  ["object", "types/objects/project", "Project"],
-  ["enum", "types/enums/project-status", "ProjectStatus"],
-  ["interface", "types/interfaces/node", "Node"],
-  ["union", "types/unions/search-result", "SearchResult"],
-  ["input", "types/inputs/create-project-input", "CreateProjectInput"],
-  ["scalar", "types/scalars/date-time", "DateTime"],
-  ["query", "operations/queries/projects", "projects"],
-  ["mutation", "operations/mutations/create-project", "createProject"],
-  ["subscription", "operations/subscriptions/project-changed", "projectChanged"],
-  ["directive", "types/directives/deprecated", "deprecated"],
+  ["object", "objects-project", "Project"],
+  ["enum", "enums-project-status", "ProjectStatus"],
+  ["interface", "interfaces-node", "Node"],
+  ["union", "unions-search-result", "SearchResult"],
+  ["input", "inputs-create-project-input", "CreateProjectInput"],
+  ["scalar", "scalars-date-time", "DateTime"],
+  ["query", "queries-projects", "projects"],
+  ["mutation", "mutations-create-project", "createProject"],
+  ["subscription", "subscriptions-project-changed", "projectChanged"],
+  ["directive", "directives-deprecated", "deprecated"],
 ] as const;
 
 test("home", async ({ page: p }) => {
@@ -28,7 +29,7 @@ test("home", async ({ page: p }) => {
 });
 
 test("API reference index", async ({ page: p }) => {
-  await p.goto("/file.graphql-index.html");
+  await p.goto("/file.index.html");
   await expect(p.locator("#filecontents h2").first()).toHaveText("Queries");
   await argosScreenshot(p, "api-index");
 });
@@ -42,13 +43,14 @@ for (const [kind, path, title] of pages) {
   });
 }
 
-// The `folder` query and the `Folder` object share a file name: both pages exist.
+// The `folder` query and the `Folder` object would share a file name without
+// the kind prefix: both pages exist.
 test("pages with the same file name do not overwrite each other", async ({
   page: p,
 }) => {
-  await p.goto(page("operations/queries/folder"));
+  await p.goto(page("queries-folder"));
   await expect(p.locator("#filecontents h1").first()).toHaveText("folder");
-  await p.goto(page("types/objects/folder"));
+  await p.goto(page("objects-folder"));
   await expect(p.locator("#filecontents h1").first()).toHaveText("Folder");
 });
 
@@ -60,19 +62,19 @@ test("Ruby client links to the GraphQL reference", async ({ page: p }) => {
     .locator("a", { hasText: "ProjectConnection" });
   await expect(link.first()).toHaveAttribute(
     "href",
-    "../file.graphql-types-objects-project-connection.html",
+    "../file.objects-project-connection.html",
   );
   await argosScreenshot(p, "ruby-client", { element: p.locator("#main") });
 });
 
 // Backticked type names in deprecation reasons link to their page.
 test("deprecated type notice links to the replacement", async ({ page: p }) => {
-  await p.goto(page("types/objects/legacy-project"));
+  await p.goto(page("objects-legacy-project"));
   const notice = p.locator(".note.deprecated", { hasText: "Replaced by" });
   await expect(notice).toContainText("Deprecated.");
   await expect(notice.locator("a", { hasText: /^Project$/ })).toHaveAttribute(
     "href",
-    "file.graphql-types-objects-project.html",
+    "file.objects-project.html",
   );
 });
 
@@ -85,7 +87,7 @@ test.describe("dark mode", () => {
   });
 
   test("page: object", async ({ page: p }) => {
-    await p.goto(page("types/objects/project"));
+    await p.goto(page("objects-project"));
     await argosScreenshot(p, "page-object-dark", { element: p.locator("#main") });
   });
 });
@@ -95,7 +97,7 @@ test.describe("dark mode", () => {
 test("every GraphQL page title is visible", async ({ page: p }) => {
   await p.goto("/file_list.html");
   const hrefs = await p
-    .locator("#full_list a[href^='file.graphql-']")
+    .locator("#full_list a[href^='file.']:not([href='file.introduction.html'])")
     .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   expect(hrefs.length).toBeGreaterThan(30);
   for (const href of hrefs) {
@@ -106,10 +108,10 @@ test("every GraphQL page title is visible", async ({ page: p }) => {
 
 // Breadcrumbs name the GraphQL kind, like YARD's "Class: DemoApi::Client".
 test("breadcrumb shows the GraphQL kind", async ({ page: p }) => {
-  await p.goto(page("types/objects/project-event"));
+  await p.goto(page("objects-project-event"));
   await expect(p.locator("#menu .title")).toHaveText("Object: ProjectEvent");
   await expect(p).toHaveTitle(/^Object: ProjectEvent/);
-  await p.goto(page("operations/queries/search"));
+  await p.goto(page("queries-search"));
   await expect(p.locator("#menu .title")).toHaveText("Query: search");
 });
 
