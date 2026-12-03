@@ -1,4 +1,3 @@
---load yard/extra_file_names.rb
 --load yard/kramdown_gfm.rb
 --load yard/syntax_highlight.rb
 --load yard/navigation.rb
@@ -13,5 +12,4 @@
 lib/**/*.rb
 -
 docs/graphql/index.md
-docs/graphql/operations/**/*.md
-docs/graphql/types/**/*.md
+docs/graphql/*.md

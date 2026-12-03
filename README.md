@@ -31,10 +31,9 @@ Open `http://localhost:8808/`.
 │   └── graphql/                # Generated GraphQL documentation
 ├── scripts/
 │   ├── generate-docs.mjs       # GraphQL-Markdown runner
-│   ├── formatter.mjs           # YARD formatter (extends the mdBook preset)
+│   ├── formatter.mjs           # YARD preset + deprecation reason links
 │   └── decorators.mjs          # `@deprecatedType` badge + notice
 ├── yard/
-│   ├── extra_file_names.rb     # names pages after their path, not their basename
 │   ├── kramdown_gfm.rb         # GFM Markdown (fenced code blocks)
 │   ├── syntax_highlight.rb     # GraphQL + JSON highlighting
 │   ├── navigation.rb           # page kinds for the sidebar and breadcrumb
@@ -45,36 +44,36 @@ Open `http://localhost:8808/`.
 └── package.json
 ```
 
-## How the formatter adapts the output to YARD
+## YARD formatter
 
-`scripts/formatter.mjs` starts from the `@graphql-markdown/formatters/mdbook`
-preset (plain Markdown, no front matter) and changes:
+`scripts/formatter.mjs` uses the
+[`@graphql-markdown/formatters/yard`](https://github.com/graphql-markdown/graphql-markdown/blob/main/packages/formatters/src/yard/README.md)
+preset, which writes Markdown that YARD renders as extra files: `# @title`
+comments instead of front matter, links to `file.<name>.html` pages, `~~~`
+fences, YARD `.note` badges and notices, and a `docs/graphql/index.md` page
+that groups the pages by kind.
 
-- **Title**: YARD shows YAML front matter as text, but reads `# @title` lines
-  at the top of an extra file. The formatter writes the title there, inside an
-  HTML comment that YARD strips.
-- **Links**: YARD keeps relative `.md` links as they are, so they would 404.
-  Links point to the HTML page YARD writes for each file
-  (`file.graphql-types-objects-project.html`).
-- **Badges and notices** reuse YARD's `.note` styles, so `deprecated`,
-  `non-null` and the deprecation notices look like YARD's own tags.
-- **Headings** move up one level, so YARD's table of contents starts at `##`.
-- **API index**: YARD's file list is flat, so the formatter writes
-  `docs/graphql/index.md`, which groups the pages by kind.
+The preset uses the flat hierarchy: YARD names each page after its basename,
+so the kind prefixes every file name (`queries-folder.md` and
+`objects-folder.md`) and the `folder` query and the `Folder` object keep their
+own pages. Link to a page from a Ruby docstring with
+`{file:docs/graphql/objects-project.md Project}`.
+
+On top of the preset, the formatter links the type names of deprecation
+reasons ([recipe](https://graphql-markdown.dev/docs/customize/hooks#link-entities-in-deprecation-reasons)).
 
 ## YARD plugins (`yard/`)
 
-YARD names each extra-file page after its basename (`file.folder.html`), so
-the `folder` query and the `Folder` object would overwrite each other.
-`yard/extra_file_names.rb` names pages after their path under `docs/` instead.
-It must stay in sync with `yardPage()` in the formatter.
+`yard/kramdown_gfm.rb` renders Markdown with kramdown's GFM parser (tables,
+and the `language-*` code classes that `yard/syntax_highlight.rb` uses to
+highlight GraphQL and JSON). It also renames heading ids that match YARD's
+layout ids: a `## Search` heading would get `id="search"`, which YARD hides on
+wide screens.
 
-YARD renders kramdown with its own syntax, where ```` ``` ```` fences are not
-code blocks. `yard/kramdown_gfm.rb` switches to the GFM parser. It also renames
-heading ids that match YARD's layout ids: the `search` query title would get
-`id="search"`, which YARD hides on wide screens.
+`yard/navigation.rb` reads the kind of a page from its file name prefix, for
+the sidebar groups and the breadcrumb.
 
-Both files are loaded with `--load` in `.yardopts`.
+These files are loaded with `--load` in `.yardopts`.
 
 ## Theme (`yard/templates/`)
 

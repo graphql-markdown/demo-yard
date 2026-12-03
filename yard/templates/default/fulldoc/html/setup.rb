@@ -30,11 +30,11 @@ end
 #   pages grouped by kind, in {GqlmdNav::GROUPS} order, sorted by title
 def gqlmd_api_groups
   pages = @items.select { |file| gqlmd_page?(file) } - [gqlmd_api_index]
-  groups = pages.group_by { |file| file.filename.split('/')[-2] }
-  GqlmdNav::GROUPS.filter_map do |folder, title|
-    next unless groups[folder]
+  groups = pages.group_by { |file| GqlmdNav.section(file) }
+  GqlmdNav::GROUPS.filter_map do |section, title|
+    next unless groups[section]
 
-    [title, groups[folder].sort_by { |file| file.title.downcase }]
+    [title, groups[section].sort_by { |file| file.title.downcase }]
   end
 end
 

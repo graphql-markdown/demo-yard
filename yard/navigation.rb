@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
-# Where a generated GraphQL page sits in the docs: shared by the sidebar
+# The kind of a generated GraphQL page, read from its file name prefix
+# (`objects-project.md`, the flat hierarchy of the YARD preset): shared by the sidebar
 # (fulldoc/html/full_list_file.erb) and the page title (layout/html/setup.rb).
 # Loaded from `.yardopts` (`--load`).
 return if defined?(GqlmdNav)
 
 module GqlmdNav
-  # Page folders (docs/graphql/<section>/<folder>/), in sidebar order.
+  # File name prefixes, in sidebar order.
   GROUPS = {
     'queries' => 'Queries',
     'mutations' => 'Mutations',
@@ -38,7 +39,7 @@ module GqlmdNav
 
   # @return [String, nil] the kind of the page, such as "Object"
   def kind(file)
-    KINDS[file.filename.split('/')[-2]] if api_page?(file)
+    KINDS[section(file)]
   end
 
   # @return [Boolean] whether the file is a generated GraphQL page
@@ -51,8 +52,15 @@ module GqlmdNav
     files.find { |file| file.filename.end_with?('docs/graphql/index.md') }
   end
 
+  # @return [String, nil] the file name prefix of a GraphQL page, such as "objects"
+  def section(file)
+    return unless api_page?(file)
+
+    File.basename(file.filename, '.md')[/\A(#{GROUPS.keys.join('|')})-/, 1]
+  end
+
   # @return [String, nil] the kind of the page, such as "Objects"
   def group_title(file)
-    GROUPS[file.filename.split('/')[-2]] if api_page?(file)
+    GROUPS[section(file)]
   end
 end

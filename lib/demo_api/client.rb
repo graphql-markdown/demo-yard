@@ -34,14 +34,14 @@ module DemoApi
 
     # Lists projects, optionally filtered by lifecycle stage.
     #
-    # Sends the {file:docs/graphql/operations/queries/projects.md projects} query.
+    # Sends the {file:docs/graphql/queries-projects.md projects} query.
     #
     # @param status [Symbol, nil] a
-    #   {file:docs/graphql/types/enums/project-status.md ProjectStatus} value,
+    #   {file:docs/graphql/enums-project-status.md ProjectStatus} value,
     #   such as `:active`
     # @param limit [Integer] maximum number of projects to return
     # @return [Array<Hash>] the `nodes` of the
-    #   {file:docs/graphql/types/objects/project-connection.md ProjectConnection}
+    #   {file:docs/graphql/objects-project-connection.md ProjectConnection}
     def projects(status: nil, limit: 20)
       query = <<~GRAPHQL
         query Projects($status: ProjectStatus, $limit: Int) {
@@ -56,9 +56,9 @@ module DemoApi
 
     # Fetches a folder by id.
     #
-    # Sends the {file:docs/graphql/operations/queries/folder.md folder} query,
-    # which returns a {file:docs/graphql/types/objects/folder.md Folder}: the two
-    # pages share a file name, see `yard/extra_file_names.rb`.
+    # Sends the {file:docs/graphql/queries-folder.md folder} query,
+    # which returns a {file:docs/graphql/objects-folder.md Folder}. Both
+    # have their own page: the flat hierarchy prefixes the kind to each name.
     #
     # @param id [String] the folder's `ID`
     # @return [Hash, nil] the folder, or `nil` when it does not exist
@@ -73,13 +73,13 @@ module DemoApi
 
     # Creates a project.
     #
-    # Sends the {file:docs/graphql/operations/mutations/create-project.md createProject}
+    # Sends the {file:docs/graphql/mutations-create-project.md createProject}
     # mutation.
     #
     # @param input [Hash] the
-    #   {file:docs/graphql/types/inputs/create-project-input.md CreateProjectInput}
+    #   {file:docs/graphql/inputs-create-project-input.md CreateProjectInput}
     #   attributes (`name:`, `ownerId:`, …)
-    # @return [Hash] the created {file:docs/graphql/types/objects/project.md Project}
+    # @return [Hash] the created {file:docs/graphql/objects-project.md Project}
     # @raise [Error] when the API rejects the input
     def create_project(input)
       query = <<~GRAPHQL
