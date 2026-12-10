@@ -31,7 +31,7 @@ jobs:
 
       # Reads .ruby-version and runs `bundle install` with caching.
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1.346.0
+        uses: ruby/setup-ruby@v1.348.0
         with:
           bundler-cache: true
 
