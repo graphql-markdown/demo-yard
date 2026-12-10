@@ -22,7 +22,7 @@
     "@graphql-markdown/utils": "^1.14.5"
   },
   "devDependencies": {
-    "@argos-ci/playwright": "^7.9.0",
+    "@argos-ci/playwright": "^8.0.3",
     "@playwright/test": "^1.65.1",
     "serve": "^14.2.8"
   }
