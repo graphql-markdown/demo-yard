@@ -7,7 +7,7 @@ GEM
       kramdown (~> 2.0)
     rexml (3.4.4)
     webrick (1.9.2)
-    yard (0.9.46)
+    yard (0.9.47)
 
 PLATFORMS
   arm64-darwin-27
@@ -18,7 +18,7 @@ DEPENDENCIES
   kramdown (~> 2.5)
   kramdown-parser-gfm (~> 1.1)
   webrick (~> 1.9)
-  yard (~> 0.9.37)
+  yard (~> 0.9.47)
 
 BUNDLED WITH
    2.6.9
