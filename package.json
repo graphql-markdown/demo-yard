@@ -19,7 +19,7 @@
     "graphql": "^17.1.0"
   },
   "overrides": {
-    "@graphql-markdown/utils": "^1.14.5"
+    "@graphql-markdown/utils": "^1.15.0"
   },
   "devDependencies": {
     "@argos-ci/playwright": "^8.0.4",
