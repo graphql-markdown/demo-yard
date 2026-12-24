@@ -15,15 +15,15 @@
     "@graphql-markdown/formatters": "^1.4.0",
     "@graphql-markdown/graphql": "^1.4.1",
     "@graphql-markdown/printer-legacy": "^1.21.2",
-    "@graphql-tools/url-loader": "^10.0.9",
+    "@graphql-tools/url-loader": "^10.2.0",
     "graphql": "^17.1.0"
   },
   "overrides": {
     "@graphql-markdown/utils": "^1.15.0"
   },
   "devDependencies": {
-    "@argos-ci/playwright": "^8.0.4",
-    "@playwright/test": "^1.66.0",
+    "@argos-ci/playwright": "^8.3.1",
+    "@playwright/test": "^1.66.1",
     "serve": "^14.2.8"
   }
 }
